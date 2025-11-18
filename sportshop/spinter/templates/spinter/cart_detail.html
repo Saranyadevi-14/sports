@@ -1,0 +1,55 @@
+{% extends 'spinter/base.html' %}
+{% load static %}
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4 text-center">Your Shopping Cart</h2>
+
+    {% if cart %}
+    <table class="table table-bordered align-middle text-center shadow">
+        <thead class="table-light">
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+            <tr>
+                <td>{{ item.product.title }}</td>
+
+                <!-- Quantity control -->
+                <td>
+                    <form action="{% url 'spinter:update_cart_quantity' item.product.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="decrease" class="btn btn-outline-secondary btn-sm">−</button>
+                        <span class="mx-2">{{ item.quantity }}</span>
+                        <button type="submit" name="action" value="increase" class="btn btn-outline-secondary btn-sm">+</button>
+                    </form>
+                </td>
+
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.total_price }}</td>
+
+                <td>
+                    <a href="{% url 'spinter:cart_remove' item.product.id %}" class="btn btn-danger btn-sm">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-end mt-3">
+        <h4><strong>Total:</strong> ₹{{ cart.get_total_price }}</h4>
+        <a href="{% url 'spinter:checkout' %}" class="btn btn-primary mt-3">Proceed to Checkout</a>
+    </div>
+
+    {% else %}
+    <div class="alert alert-info text-center">
+        Your cart is empty 😢
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "spinter/base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 class="mb-4 text-center">
+  {% if search_q %}
+    Search Results for “{{ search_q }}”
+  {% else %}
+    All Products
+  {% endif %}
+</h2>
+   
+<!-- Filter + Search Form -->
+<form method="GET" class="row g-3 mb-4 align-items-end">
+    <div class="col-md-4">
+        <input type="text" name="q" class="form-control" placeholder="Search products..." value="{{ filtered_query }}">
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="min_price" class="form-control" placeholder="Min Price" step="0.01" value="{{ min_price }}">
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="max_price" class="form-control" placeholder="Max Price" step="0.01" value="{{ max_price }}">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-success w-100">Apply</button>
+    </div>
+</form>
+
+{% if products %}
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        {% for product in products %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'images/no-image.png' %}" class="card-img-top" alt="No Image">
+                    {% endif %}
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text mb-1"><strong>₹ {{ product.price }}</strong></p>
+
+                        {% if product.brand %}
+                            <p class="text-muted small">Brand: {{ product.brand }}</p>
+                        {% endif %}
+
+                        {% if product.rating %}
+                            <p class="text-warning">⭐ {{ product.rating }}/5</p>
+                        {% endif %}
+
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+                            <form action="{% url 'spinter:cart_add' product.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-success">🛒 Add</button>
+                            </form>
+
+                            <form action="{% url 'spinter:add_wishlist' product.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger">❤️</button>
+                            </form>
+
+                        <a href="{% url 'spinter:product_detail' product.slug %}" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning text-center mt-4">No products found.</div>
+{% endif %}
+{% endblock %}

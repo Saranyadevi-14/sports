@@ -1,0 +1,60 @@
+{% extends "spinter/base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+{% if cart %}
+<div class="checkout-container">
+    <div class="order-summary">
+        <h3>Your Order Summary</h3>
+        <table class="checkout-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                <tr>
+                    <td>{{ item.product.title }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td>₹{{ item.total_price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="checkout-total">
+            <strong>Total:</strong> ₹{{ cart.get_total_price }}
+        </div>
+    </div>
+
+    <div class="checkout-form">
+        <h3>Billing Details</h3>
+        <form method="post" action="{% url 'spinter:checkout' %}">
+            {% csrf_token %}
+            <label for="name">Full Name:</label>
+            <input type="text" name="name" id="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required>
+
+            <label for="phone">Phone:</label>
+            <input type="text" name="phone" id="phone" required>
+
+            <label for="address">Address:</label>
+            <textarea name="address" id="address" rows="3" required></textarea>
+
+            <button type="submit" class="checkout-btn">Place Order</button>
+        </form>
+    </div>
+</div>
+{% else %}
+<p>Your cart is empty 😢</p>
+<a href="{% url 'spinter:product_list' %}" class="back">← Continue Shopping</a>
+{% endif %}
+{% endblock %}

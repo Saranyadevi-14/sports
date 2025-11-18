@@ -1,0 +1,54 @@
+{% extends "spinter/base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 class="mb-4 text-center">
+  {% if query %}
+    Search Results for “{{ query }}”
+  {% else %}
+    All Products
+  {% endif %}
+</h2>
+
+{% if results %}
+<div class="row row-cols-1 row-cols-md-4 g-4">
+  {% for product in results %}
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+      {% else %}
+      <img src="{% static 'images/no-image.png' %}" class="card-img-top" alt="No Image">
+      {% endif %}
+
+      <div class="card-body text-center">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="fw-bold">₹ {{ product.price }}</p>
+
+        {% if product.brand %}
+        <p class="text-muted small">Brand: {{ product.brand }}</p>
+        {% endif %}
+        {% if product.rating %}
+        <p class="text-warning">⭐ {{ product.rating }}/5</p>
+        {% endif %}
+
+        <div class="d-flex justify-content-center gap-2 mt-3">
+          <form action="{% url 'spinter:cart_add' product.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-success">🛒 Add</button>
+          </form>
+          <form action="{% url 'spinter:add_wishlist' product.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger">❤️</button>
+          </form>
+          <a href="{% url 'spinter:product_detail' product.id %}" class="btn btn-sm btn-outline-primary">🔍</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="alert alert-warning text-center mt-4">No products found.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "spinter/base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-banner">
+    <img src="{% static 'images/banner.jpeg' %}" alt="Online Shopping Banner" class="banner-img">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <h2>Welcome to Sports Shop</h2>
+      <p>Discover amazing products and shop online with ease.</p>
+      <a href="{% url 'spinter:product_list' %}" class="btn">Shop Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features container mt-5">
+  <h3 class="section-title text-center mb-4">Why Shop With Us?</h3>
+  <div class="feature-boxes">
+    <div class="box">
+      <i class="bi bi-bag-fill feature-icon"></i>
+      <h4>Wide Range</h4>
+      <p>Choose from hundreds of products across multiple categories.</p>
+    </div>
+
+    <div class="box">
+      <i class="bi bi-truck feature-icon"></i>
+      <h4>Fast Delivery</h4>
+      <p>Get your products delivered quickly and safely at your doorstep.</p>
+    </div>
+
+    <div class="box">
+      <i class="bi bi-shield-lock-fill feature-icon"></i>
+      <h4>Secure Payment</h4>
+      <p>Multiple payment options with top-grade security.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

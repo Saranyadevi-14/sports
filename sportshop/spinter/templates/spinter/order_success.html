@@ -1,0 +1,11 @@
+{% extends "spinter/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container text-center my-5">
+    <h2 class="text-success mb-4">✅ Payment Successful!</h2>
+    <p>Thank you for your purchase!</p>
+    <p>Your order has been successfully placed and payment is confirmed.</p>
+    <a href="{% url 'spinter:product_list' %}" class="btn btn-primary mt-3">Continue Shopping</a>
+</div>
+{% endblock %}

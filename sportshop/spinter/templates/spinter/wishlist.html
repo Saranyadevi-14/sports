@@ -1,0 +1,30 @@
+{% extends "spinter/base.html" %}
+{% block content %}
+<h2 class="wishlist-title">My Wishlist ❤️</h2>
+
+{% if wishlist_items %}
+<div class="wishlist-grid">
+    {% for item in wishlist_items %}
+    <div class="wish-product">
+        <a href="{{ item.get_absolute_url }}">
+            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+            <h3 class="wish-name">{{ item.title }}</h3>
+            <p class="wish-price">₹{{ item.price }}</p>
+        </a>
+
+        <form action="{% url 'spinter:cart_add' item.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+        </form>
+
+        <form action="{% url 'spinter:remove_wishlist' item.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger mt-2">Remove</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="wishlist-empty">You have no items in your wishlist.</p>
+{% endif %}
+{% endblock %}
